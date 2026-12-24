@@ -626,6 +626,58 @@
       color: #3D5335;
     }
 
+    .qr-reveal {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(39, 50, 36, 0.25);
+      text-align: center;
+    }
+
+    .qr-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #5C774F;
+      margin-bottom: 14px;
+    }
+
+    .qr-frame {
+      display: inline-block;
+      background: #FFFFFF;
+      padding: 10px;
+      border: 1px solid rgba(39, 50, 36, 0.16);
+      box-shadow: 0 6px 18px -12px rgba(39, 50, 36, 0.22);
+    }
+
+    .qr-frame img {
+      width: 192px;
+      height: 192px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .qr-hint {
+      margin: 14px auto 14px;
+      max-width: 280px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #556350;
+    }
+
+    .qr-save-link {
+      display: inline-block;
+      text-decoration: none;
+      padding: 8px 18px;
+      font-size: 11px;
+    }
+
+    .qr-note {
+      margin: 14px 0 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #3D5335;
+    }
+
     /* ==================== FOOTER ==================== */
     .page-footer {
       padding: 24px 0 16px;
@@ -941,6 +993,19 @@
           </div>
 
           <p id="voucher-reply" class="voucher-reply hidden anim-fade-up"></p>
+
+          <div id="qr-reveal" class="qr-reveal hidden anim-fade-up">
+            <div class="qr-kicker mono">TNG MONEY PACKET · FOR YOUR MATCHA</div>
+            <div class="qr-frame">
+              <img src="qr-packet.png" alt="TNG Money Packet QR" />
+            </div>
+            <p class="qr-hint">
+              save atau screenshot qr ni, lepas tu scan dari gallery dalam tng ewallet.
+            </p>
+            <div>
+              <a href="qr-packet.png" download="matcha-for-dijaa-qr.png" class="ink-btn mono qr-save-link">save qr</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1295,9 +1360,8 @@
       btn.disabled = true;
       document.getElementById('think-btn').classList.add('hidden');
 
-      const reply = document.getElementById('voucher-reply');
-      reply.textContent = 'okay, simpan dulu. nanti bila-bila ada masa, kita plan.';
-      reply.classList.remove('hidden');
+      document.getElementById('voucher-reply').classList.add('hidden');
+      document.getElementById('qr-reveal').classList.remove('hidden');
 
       notifyMilestone(
         'claim_voucher',
