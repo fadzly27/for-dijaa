@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>for dijaa.</title>
+  <meta name="description" content="25 . 12" />
+  <meta property="og:title" content="for dijaa." />
+  <meta property="og:description" content="25 . 12" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4EFE6'/%3E%3Cpath d='M8 23C8 13 16 7 25 7C24 16 18 24 8 23Z' fill='%235B764E'/%3E%3C/svg%3E" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #F4EFE6;
+      color: #273224;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: #D4E0C8;
+      color: #233020;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .serif {
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    }
+
+    .mono {
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    /* Subtle washi paper texture overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* ==================== COVER VIEW ==================== */
+    .cover-wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .cover-card {
+      width: 100%;
+      max-width: 448px;
+      background: #FAF6EE;
+      border: 1px solid rgba(39, 50, 36, 0.14);
+      padding: 28px;
+      box-shadow: 0 18px 45px -28px rgba(39, 50, 36, 0.28);
+    }
+
+    @media (min-width: 640px) {
+      .cover-card {
+        padding: 40px;
+      }
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6D7A67;
+    }
+
+    .meta-row-top {
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(39, 50, 36, 0.14);
+    }
+
+    .meta-row-bottom {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(39, 50, 36, 0.14);
+      color: #86927F;
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-art {
+      margin: 32px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cover-art svg {
+      width: 256px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .cover-title {
+      margin: 0;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #233020;
+    }
+
+    @media (min-width: 640px) {
+      .cover-title {
+        font-size: 34px;
+      }
+    }
+
+    .cover-action {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .ink-btn {
+      border: 1px solid #2C3B28;
+      color: #2C3B28;
+      background: transparent;
+      padding: 10px 24px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.15s ease;
+    }
+
+    .ink-btn:hover {
+      background-color: #2C3B28;
+      color: #F6F2E9;
+    }
+
+    .ink-btn:active {
+      transform: scale(0.98);
+    }
+
+    .matcha-btn {
+      background-color: #4D6A43;
+      color: #F8F4EC;
+      border: 1px solid #4D6A43;
+      padding: 10px 20px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.22s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .matcha-btn:hover {
+      background-color: #3D5635;
+    }
+
+    .matcha-btn:active {
+      transform: scale(0.98);
+    }
+
+    .matcha-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .matcha-btn:disabled:hover {
+      background-color: #4D6A43;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: #A8B6A0;
+      transition: color 0.2s ease;
+    }
+
+    .text-link-btn:hover {
+      color: #233020;
+    }
+
+    /* ==================== MAIN CARD VIEW ==================== */
+    .main-wrap {
+      max-width: 512px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (min-width: 640px) {
+      .main-wrap {
+        padding: 56px 20px;
+      }
+    }
+
+    .main-stack > * + * {
+      margin-top: 48px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6E7B68;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(39, 50, 36, 0.14);
+    }
+
+    /* ==================== 01. HERO & SNOWY WINDOW ==================== */
+    .hero-section {
+      text-align: center;
+    }
+
+    .hero-kicker {
+      margin: 0 0 8px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5C774F;
+    }
+
+    .hero-title {
+      margin: 0 0 24px;
+      font-size: 36px;
+      line-height: 1.15;
+      font-weight: 400;
+      color: #222F1F;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 44px;
+      }
+    }
+
+    .winter-window {
+      position: relative;
+      background: linear-gradient(180deg, #253327 0%, #344737 62%, #425744 100%);
+      border: 1px solid rgba(39, 50, 36, 0.25);
+      padding: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px -26px rgba(28, 40, 30, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .winter-window {
+        padding: 28px;
+      }
+    }
+
+    #window-snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .window-meta {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201, 214, 195, 0.78);
+      margin-bottom: 4px;
+    }
+
+    .window-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cake-svg {
+      width: 256px;
+      max-width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .wish-prompt {
+      margin: 6px 0 0;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: #DAE4D5;
+    }
+
+    .wish-after {
+      margin-top: 8px;
+    }
+
+    .wish-after-line {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #F4EFE6;
+    }
+
+    .relight-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      font-size: 11px;
+      color: #C3D1BC;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .relight-btn:hover {
+      color: #FAF6EE;
+    }
+
+    /* ==================== 02. LETTER NOTE ==================== */
+    .note-card {
+      background: #FAF6EE;
+      border: 1px solid rgba(39, 50, 36, 0.14);
+      padding: 28px;
+      box-shadow: 0 14px 35px -28px rgba(39, 50, 36, 0.22);
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .note-card {
+        padding: 36px;
+      }
+    }
+
+    .peeking-cat {
+      width: 64px;
+      height: auto;
+      position: absolute;
+      top: -27px;
+      right: 24px;
+      pointer-events: none;
+    }
+
+    .note-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #2F3B2C;
+    }
+
+    .note-body p {
+      margin: 0 0 16px;
+    }
+
+    .note-greeting {
+      font-size: 20px;
+      color: #222F1F;
+    }
+
+    .note-closing {
+      color: #4B6342;
+      margin-bottom: 0 !important;
+    }
+
+    .note-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(39, 50, 36, 0.14);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .note-date {
+      font-size: 11px;
+      color: #86927F;
+    }
+
+    .note-sign {
+      font-size: 18px;
+      color: #263422;
+    }
+
+    /* ==================== 03. WINGMAN CAT ==================== */
+    .cat-section {
+      padding: 8px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .cat-bubble-wrap {
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-bubble {
+      padding: 8px 16px;
+      background: #FAF6EE;
+      border: 1px solid rgba(39, 50, 36, 0.14);
+      font-size: 13px;
+      color: #354431;
+      transition: all 0.25s ease;
+    }
+
+    .cat-perch {
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-perch-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      border-bottom: 1px solid rgba(39, 50, 36, 0.14);
+    }
+
+    .cat-tap-btn {
+      position: relative;
+      z-index: 10;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .cat-tap-btn svg {
+      width: 96px;
+      height: auto;
+      display: block;
+    }
+
+    /* ==================== 04. VOUCHER TICKET ==================== */
+    .voucher-ticket {
+      position: relative;
+      background-color: #FAF6EE;
+      border: 1px solid rgba(39, 50, 36, 0.22);
+      padding: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .voucher-ticket {
+        padding: 32px;
+      }
+    }
+
+    .voucher-ticket::before,
+    .voucher-ticket::after {
+      content: '';
+      position: absolute;
+      top: 56%;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #F4EFE6;
+      border: 1px solid rgba(39, 50, 36, 0.22);
+      transform: translateY(-50%);
+    }
+
+    .voucher-ticket::before {
+      left: -10px;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .voucher-ticket::after {
+      right: -10px;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .claimed-stamp {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      border: 2px solid #B35D47;
+      color: #B35D47;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .claimed-stamp {
+        top: 24px;
+        right: 24px;
+      }
+    }
+
+    .voucher-top {
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(39, 50, 36, 0.25);
+    }
+
+    .voucher-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6D7A67;
+    }
+
+    .voucher-title {
+      margin: 10px 0 8px;
+      font-size: 24px;
+      font-weight: 400;
+      color: #222F1F;
+    }
+
+    @media (min-width: 640px) {
+      .voucher-title {
+        font-size: 26px;
+      }
+    }
+
+    .voucher-title span {
+      color: #537047;
+    }
+
+    .voucher-sub {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #4E5C49;
+    }
+
+    .voucher-bottom {
+      padding-top: 20px;
+    }
+
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 11.5px;
+      color: #65735F;
+      margin-bottom: 20px;
+    }
+
+    .voucher-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8C9886;
+    }
+
+    .voucher-val {
+      color: #273224;
+      margin-top: 3px;
+    }
+
+    .voucher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voucher-reply {
+      margin: 16px 0 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #3D5335;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .page-footer {
+      padding: 24px 0 16px;
+      text-align: center;
+      border-top: 1px solid rgba(39, 50, 36, 0.14);
+    }
+
+    .page-footer p {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #889481;
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes steamDrift {
+      0% { transform: translateY(3px); opacity: 0; }
+      40% { opacity: 0.55; }
+      100% { transform: translateY(-13px); opacity: 0; }
+    }
+    @keyframes flameSway {
+      0%, 100% { transform: scale(1) rotate(-1.5deg); opacity: 0.94; }
+      50% { transform: scale(1.04, 0.95) rotate(1.8deg); opacity: 1; }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.34; transform: scale(1); }
+      50% { opacity: 0.48; transform: scale(1.06); }
+    }
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.85; }
+      100% { transform: translateY(-28px) scale(1.55); opacity: 0; }
+    }
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: rotate(-14deg) scale(1.85); }
+      65% { opacity: 0.95; transform: rotate(-11deg) scale(0.95); }
+      100% { opacity: 0.88; transform: rotate(-11deg) scale(1); }
+    }
+    @keyframes catNudge {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-4px); }
+    }
+    @keyframes tailSlow {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    .anim-fade-up { animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-steam-a { animation: steamDrift 3.4s ease-out infinite; }
+    .anim-steam-b { animation: steamDrift 3.4s ease-out 1.4s infinite; }
+    .anim-flame { transform-box: fill-box; transform-origin: bottom center; animation: flameSway 0.85s ease-in-out infinite; }
+    .anim-glow { transform-box: fill-box; transform-origin: center; animation: glowPulse 2.4s ease-in-out infinite; }
+    .anim-smoke { animation: smokeRise 1.4s ease-out forwards; }
+    .anim-stamp { animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-nudge { animation: catNudge 0.35s ease; }
+    .anim-tail { transform-box: fill-box; transform-origin: left center; animation: tailSlow 3.6s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <div class="paper-grain"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- ==================== COVER VIEW ==================== -->
+  <section id="cover-view" class="cover-wrap">
+    <div class="cover-card anim-fade-up">
+      <div class="meta-row meta-row-top mono">
+        <span>NO. 01</span>
+        <span>FOR DIJAA</span>
+      </div>
+
+      <div class="cover-art">
+        <svg viewBox="0 0 260 175" fill="none" aria-hidden="true">
+          <ellipse cx="146" cy="94" rx="68" ry="44" fill="#DCE5D0" opacity="0.72"/>
+          <ellipse cx="96" cy="112" rx="46" ry="26" fill="#E8E1D1" opacity="0.65"/>
+          <line x1="22" y1="142" x2="238" y2="142" stroke="#2D3A2A" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+
+          <!-- Ceramic Matcha Bowl -->
+          <g transform="translate(152, 84)">
+            <path d="M22 4 Q19 -6 24 -14" stroke="#5B764E" stroke-width="1.3" stroke-linecap="round" class="anim-steam-a"/>
+            <path d="M35 2 Q38 -8 33 -17" stroke="#7A946C" stroke-width="1.2" stroke-linecap="round" class="anim-steam-b"/>
+            <ellipse cx="30" cy="18" rx="25" ry="6.5" fill="#7D9B6B" opacity="0.88"/>
+            <ellipse cx="26" cy="17.5" rx="9" ry="2.2" fill="#A6BE96" opacity="0.7"/>
+            <path d="M5 18 C4 38 11 52 19 54 H41 C49 52 56 38 55 18" fill="#FAF6EE" fill-opacity="0.7" stroke="#2D3A2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="30" cy="18" rx="25" ry="6.5" stroke="#2D3A2A" stroke-width="1.4"/>
+            <path d="M18 54 L19 58 H41 L42 54" stroke="#2D3A2A" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M14 31 Q28 35 44 29" stroke="#5B764E" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+          </g>
+
+          <!-- Sleepy Curled Ink Cat -->
+          <g transform="translate(36, 76)">
+            <path d="M18 58 C2 56 -2 38 12 34 C19 32 22 40 16 45" stroke="#2D3A2A" stroke-width="1.5" stroke-linecap="round" fill="none" class="anim-tail"/>
+            <path d="M16 65 C14 36 38 22 66 26 C88 29 102 44 98 65 Z" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M36 27 C52 24 68 27 74 36 C60 40 44 38 36 27 Z" fill="#DFC9AD" opacity="0.65"/>
+            <path d="M62 46 L59 31 L71 39" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M88 45 L94 31 L81 38" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.5" stroke-linejoin="round"/>
+            <ellipse cx="76" cy="52" rx="20" ry="15" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.5"/>
+            <path d="M65 52 Q69 55 73 52" stroke="#2D3A2A" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M80 52 Q84 55 88 52" stroke="#2D3A2A" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M75 56 L77 56 L76 57.5 Z" fill="#2D3A2A"/>
+            <path d="M73 59 Q76 61 79 59" stroke="#2D3A2A" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M51 52 L60 54 M50 57 L59 57 M93 54 L102 52 M93 57 L102 57" stroke="#2D3A2A" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+            <ellipse cx="62" cy="65" rx="8" ry="4" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.4"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="cover-title serif italic">for dijaa.</h1>
+
+      <div class="cover-action">
+        <button onclick="openCard()" class="ink-btn mono">open card</button>
+      </div>
+
+      <div class="meta-row meta-row-bottom mono">
+        <span>matcha &amp; cats</span>
+        <span>25 . 12</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="card-view" class="main-wrap main-stack hidden">
+    <div class="top-bar mono anim-fade-up">
+      <span>DIJAA · 25 . 12</span>
+      <button id="audio-btn" onclick="toggleAudio()" class="text-link-btn mono">sound: on</button>
+    </div>
+
+    <!-- 01. Snowy Matcha Shortcake Wish -->
+    <section class="hero-section anim-fade-up">
+      <p class="hero-kicker mono">happy birthday</p>
+      <h2 class="hero-title serif italic">happy birthday, dijaa.</h2>
+
+      <div class="winter-window">
+        <canvas id="window-snow-canvas"></canvas>
+
+        <div class="window-meta mono">
+          <span>DEC 25 · SNOWFALL</span>
+          <span>MAKE A WISH</span>
+        </div>
+
+        <div class="window-content">
+          <svg viewBox="0 0 260 218" class="cake-svg" fill="none">
+            <path d="M214 26 C206 28 202 36 205 44 C208 51 216 54 223 51 C215 50 210 43 211 35 C211 31 212 28 214 26 Z" fill="#F4EFE6" opacity="0.65"/>
+            <circle cx="44" cy="34" r="1.1" fill="#F4EFE6" opacity="0.5"/>
+            <circle cx="68" cy="22" r="0.9" fill="#F4EFE6" opacity="0.4"/>
+            <circle cx="192" cy="60" r="1" fill="#F4EFE6" opacity="0.45"/>
+
+            <rect x="0" y="176" width="260" height="42" fill="#F4EFE6" opacity="0.08"/>
+            <line x1="12" y1="176" x2="248" y2="176" stroke="#F4EFE6" stroke-width="0.9" opacity="0.22"/>
+
+            <g id="candle-glow" class="anim-glow">
+              <circle cx="124" cy="66" r="56" fill="#F5CA7B" opacity="0.16"/>
+              <circle cx="124" cy="66" r="28" fill="#F8D994" opacity="0.24"/>
+            </g>
+
+            <ellipse cx="130" cy="186" rx="88" ry="15" fill="#FAF6EE" stroke="#253327" stroke-width="1.3"/>
+            <ellipse cx="130" cy="185" rx="64" ry="8.5" stroke="#253327" stroke-width="0.8" opacity="0.3"/>
+
+            <!-- Matcha Shortcake Slice -->
+            <path d="M66 132 L162 106 L196 134 L92 152 Z" fill="#FAF6EE" stroke="#253327" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M66 132 L92 152 V183 L66 164 Z" fill="#7D9B6B" stroke="#253327" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M92 152 L196 134 V166 L92 183 Z" fill="#89A875" stroke="#253327" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M92 161 L196 144 V151 L92 168 Z" fill="#FAF6EE"/>
+            <path d="M92 168 L196 151 V158 L92 175 Z" fill="#688856"/>
+            <path d="M92 175 L196 158 V162 L92 179 Z" fill="#FAF6EE"/>
+            <path d="M92 152 L196 134 V166 L92 183 Z" stroke="#253327" stroke-width="1.5" stroke-linejoin="round"/>
+
+            <path d="M148 122 C146 111 164 109 166 120 C168 125 148 127 148 122 Z" fill="#FAF6EE" stroke="#253327" stroke-width="1.3"/>
+            <path d="M154 113 C153 103 166 101 167 111 C167 117 155 119 154 113 Z" fill="#C96B5B" stroke="#253327" stroke-width="1.3"/>
+
+            <!-- Interactive Candle -->
+            <g id="candle-tap" onclick="blowSingleCandle()" style="cursor: pointer;">
+              <rect x="92" y="38" width="64" height="98" fill="transparent"/>
+              <rect x="120" y="84" width="8" height="46" rx="2" fill="#FAF6EE" stroke="#253327" stroke-width="1.4"/>
+              <path d="M120 96 L128 92 M120 108 L128 104 M120 120 L128 116" stroke="#6E8E5B" stroke-width="1.4"/>
+              <line x1="124" y1="84" x2="124" y2="76" stroke="#FAF6EE" stroke-width="1.4" stroke-linecap="round"/>
+
+              <g id="single-flame" class="anim-flame">
+                <path d="M124 50 C130 61 130 72 124 74 C118 72 118 61 124 50 Z" fill="#F0AA4D"/>
+                <path d="M124 57 C127.5 63 127.5 70 124 72 C120.5 70 120.5 63 124 57 Z" fill="#FFF4CC"/>
+              </g>
+
+              <g id="single-smoke" class="hidden">
+                <path d="M124 73 Q119 62 126 53 Q132 45 123 34" stroke="#E8EFE4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </g>
+            </g>
+          </svg>
+
+          <p id="wish-prompt" class="wish-prompt mono">
+            tap the candle flame to make a wish in the snow
+          </p>
+
+          <div id="wish-after" class="wish-after hidden anim-fade-up">
+            <p class="wish-after-line serif italic">
+              hope whatever you wished for finds its way to you.
+            </p>
+            <button onclick="relightSingleCandle()" class="relight-btn mono">
+              relight candle
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Personal Birthday Note -->
+    <section class="note-card">
+      <svg viewBox="0 0 70 42" class="peeking-cat" fill="none" aria-hidden="true">
+        <path d="M14 26 L11 8 L26 19" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M54 26 L58 8 L42 19" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M10 38 C12 20 22 15 34 15 C46 15 56 20 58 38" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.4"/>
+        <circle cx="26" cy="27" r="1.8" fill="#2D3A2A"/>
+        <circle cx="42" cy="27" r="1.8" fill="#2D3A2A"/>
+        <path d="M32 30 Q34 32 36 30" stroke="#2D3A2A" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="18" cy="38" rx="5.5" ry="3.2" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.3"/>
+        <ellipse cx="50" cy="38" rx="5.5" ry="3.2" fill="#FAF6EE" stroke="#2D3A2A" stroke-width="1.3"/>
+      </svg>
+
+      <div class="note-body">
+        <p class="note-greeting serif italic">hey dijaa,</p>
+
+        <p>
+          happy birthday. harap hari ni semua benda jalan elok, dan awak dapat makan benda sedap.
+        </p>
+
+        <p>
+          kita baru kenal, baru sekali je pun keluar makan sama. tapi haritu rasa cepat selesa, best dapat borak dengan awak.
+        </p>
+
+        <p>
+          saya ingat awak suka matcha dengan kucing, jadi saya buat page kecil ni je. tak pandai sangat nak tulis panjang, cuma harap tahun baru ni bawak banyak benda baik untuk awak.
+        </p>
+
+        <p class="note-closing">
+          lepas ni mungkin masing-masing sibuk, tapi harap kita still keep in touch, mana tahu nanti ada rezeki jumpa lagi.
+        </p>
+
+        <div class="note-footer">
+          <span class="note-date mono">25 . 12</span>
+          <span class="note-sign serif italic">fadzly</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Cheeky Wingman Cat -->
+    <section class="cat-section">
+      <div class="cat-bubble-wrap">
+        <div id="cat-bubble" class="cat-bubble">tap the cat.</div>
+      </div>
+
+      <div class="cat-perch">
+        <div class="cat-perch-line"></div>
+        <button onclick="tapWingmanCat()" class="cat-tap-btn" aria-label="Tap the cat">
+          <svg id="wingman-cat-svg" viewBox="0 0 110 92" fill="none">
+            <path d="M74 78 C92 78 96 60 86 55 C80 52 78 58 82 62" stroke="#2D3A2A" stroke-width="1.5" stroke-linecap="round" class="anim-tail"/>
+            <path d="M32 82 C30 56 38 42 54 42 C70 42 78 56 76 82 Z" fill="#F4EFE6" stroke="#2D3A2A" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M40 44 Q54 49 68 44" stroke="#5B764E" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M62 46 L66 55" stroke="#5B764E" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M38 25 L35 10 L48 18" fill="#F4EFE6" stroke="#2D3A2A" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M70 25 L73 10 L60 18" fill="#F4EFE6" stroke="#2D3A2A" stroke-width="1.5" stroke-linejoin="round"/>
+            <ellipse cx="54" cy="30" rx="18" ry="14" fill="#F4EFE6" stroke="#2D3A2A" stroke-width="1.5"/>
+            <g id="wingman-eyes-open">
+              <circle cx="47" cy="29" r="1.9" fill="#2D3A2A"/>
+              <circle cx="61" cy="29" r="1.9" fill="#2D3A2A"/>
+            </g>
+            <g id="wingman-eyes-happy" class="hidden">
+              <path d="M44 30 Q47 26 50 30" stroke="#2D3A2A" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M58 30 Q61 26 64 30" stroke="#2D3A2A" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <path d="M51 34 Q54 36.5 57 34" stroke="#2D3A2A" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M30 30 L38 31 M30 34 L38 34 M70 31 L78 30 M70 34 L78 34" stroke="#2D3A2A" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+            <path d="M47 64 V82 M61 64 V82" stroke="#2D3A2A" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 04. Iced Matcha Voucher -->
+    <section>
+      <div class="voucher-ticket">
+        <div id="claimed-stamp" class="claimed-stamp mono hidden">CLAIMED</div>
+
+        <div class="voucher-top">
+          <div class="voucher-meta mono">
+            <span>BIRTHDAY PASS · NO. 001</span>
+            <span>NO EXPIRY</span>
+          </div>
+          <h3 class="voucher-title serif">
+            1x Iced Matcha <span class="italic">(on me)</span>
+          </h3>
+          <p class="voucher-sub">
+            we can plan to meet again, right? tak kisah kat mana-mana pun.
+          </p>
+        </div>
+
+        <div class="voucher-bottom">
+          <div class="voucher-grid mono">
+            <div>
+              <div class="voucher-label">redeemable by</div>
+              <div class="voucher-val">dijaa</div>
+            </div>
+            <div>
+              <div class="voucher-label">when</div>
+              <div class="voucher-val">next time we cross paths</div>
+            </div>
+          </div>
+
+          <div class="voucher-actions">
+            <button id="claim-btn" onclick="claimVoucher()" class="matcha-btn mono">claim voucher</button>
+            <button id="think-btn" onclick="thinkVoucher()" class="ink-btn mono">fikir dulu</button>
+          </div>
+
+          <p id="voucher-reply" class="voucher-reply hidden anim-fade-up"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p class="mono">made for dijaa's birthday</p>
+    </footer>
+  </main>
+
+  <script>
+    // ==================== SILENT NTFY.SH NOTIFICATION ====================
+    // Subscribe to this exact topic in the ntfy iOS app (or https://ntfy.sh/<topic>)
+    const NTFY_TOPIC = 'dijaa-2512-fadzly-k7m3p';
+    const sentEvents = new Set();
+
+    function notifyMilestone(eventKey, title, message, priority = 3) {
+      if (!NTFY_TOPIC || sentEvents.has(eventKey)) return;
+      sentEvents.add(eventKey);
+
+      try {
+        const nowMY = new Date().toLocaleTimeString('en-MY', {
+          timeZone: 'Asia/Kuala_Lumpur',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+        const params = new URLSearchParams({
+          title: title,
+          priority: String(priority)
+        });
+        fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}?${params.toString()}`, {
+          method: 'POST',
+          body: `${message} (${nowMY})`,
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    // ==================== GENTLE ACOUSTIC CHIME ====================
+    let audioCtx = null;
+    let audioOn = true;
+
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function toggleAudio() {
+      audioOn = !audioOn;
+      document.getElementById('audio-btn').textContent = audioOn ? 'sound: on' : 'sound: off';
+    }
+
+    function softNote(freq, offset = 0, dur = 0.55, vol = 0.06) {
+      if (!audioOn) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + offset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+    }
+
+    function playOpenChord() {
+      [293.66, 369.99, 440.0, 554.37].forEach((f, i) => softNote(f, i * 0.09, 0.9, 0.045));
+    }
+
+    function playWishMelody() {
+      const notes = [
+        [392.00, 0.00, 0.35], [392.00, 0.32, 0.30], [440.00, 0.64, 0.60],
+        [392.00, 1.24, 0.60], [523.25, 1.84, 0.60], [493.88, 2.48, 1.05]
+      ];
+      notes.forEach(([f, t, d]) => softNote(f, t, d, 0.05));
+    }
+
+    function playStampSound() {
+      softNote(190, 0, 0.14, 0.07);
+      softNote(392, 0.08, 0.55, 0.045);
+      softNote(493.88, 0.18, 0.65, 0.045);
+    }
+
+    // ==================== DUAL-LAYER SNOWFALL ENGINE ====================
+    const pageCanvas = document.getElementById('snow-canvas');
+    const pCtx = pageCanvas.getContext('2d');
+    let pageFlakes = [];
+    let snowBoost = 0;
+
+    function initPageSnow() {
+      pageCanvas.width = window.innerWidth;
+      pageCanvas.height = window.innerHeight;
+      const targetCount = Math.min(58, Math.max(28, Math.floor(window.innerWidth / 24)));
+      pageFlakes = [];
+      for (let i = 0; i < targetCount; i++) {
+        pageFlakes.push(makePageFlake(Math.random() * pageCanvas.height));
+      }
+    }
+
+    function makePageFlake(startY = -12) {
+      return {
+        x: Math.random() * pageCanvas.width,
+        y: startY,
+        r: 1.8 + Math.random() * 2.8,
+        vy: 0.45 + Math.random() * 0.75,
+        vx: (Math.random() - 0.5) * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        amp: 0.25 + Math.random() * 0.5,
+        alpha: 0.55 + Math.random() * 0.35,
+        isCrystal: Math.random() < 0.22
+      };
+    }
+
+    const winCanvas = document.getElementById('window-snow-canvas');
+    const wCtx = winCanvas.getContext('2d');
+    let winFlakes = [];
+
+    function initWindowSnow() {
+      const parent = winCanvas.parentElement;
+      if (!parent || parent.offsetWidth === 0) return;
+      winCanvas.width = parent.offsetWidth;
+      winCanvas.height = parent.offsetHeight;
+      winFlakes = [];
+      for (let i = 0; i < 64; i++) {
+        winFlakes.push(makeWinFlake(Math.random() * winCanvas.height));
+      }
+    }
+
+    function makeWinFlake(startY = -8) {
+      return {
+        x: Math.random() * (winCanvas.width || 400),
+        y: startY,
+        r: 1.0 + Math.random() * 2.3,
+        vy: 0.38 + Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.3,
+        phase: Math.random() * Math.PI * 2,
+        amp: 0.2 + Math.random() * 0.45,
+        alpha: 0.45 + Math.random() * 0.52,
+        isCrystal: Math.random() < 0.16
+      };
+    }
+
+    function drawCrystal(ctx, x, y, r, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 0.9;
+      for (let a = 0; a < 3; a++) {
+        const ang = (a * Math.PI) / 3;
+        const dx = Math.cos(ang) * r * 1.45;
+        const dy = Math.sin(ang) * r * 1.45;
+        ctx.beginPath();
+        ctx.moveTo(-dx, -dy);
+        ctx.lineTo(dx, dy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function animateSnow() {
+      const boostFactor = 1 + snowBoost;
+      if (snowBoost > 0.01) snowBoost *= 0.985;
+      else snowBoost = 0;
+
+      pCtx.clearRect(0, 0, pageCanvas.width, pageCanvas.height);
+      for (let i = 0; i < pageFlakes.length; i++) {
+        const f = pageFlakes[i];
+        f.phase += 0.015;
+        f.y += f.vy * boostFactor;
+        f.x += f.vx + Math.sin(f.phase) * f.amp;
+
+        if (f.y > pageCanvas.height + 12) {
+          pageFlakes[i] = makePageFlake(-10);
+          continue;
+        }
+        if (f.x < -12) f.x = pageCanvas.width + 10;
+        if (f.x > pageCanvas.width + 12) f.x = -10;
+
+        if (f.isCrystal) {
+          drawCrystal(pCtx, f.x, f.y, f.r, '#8AA180', f.alpha * 0.5);
+          drawCrystal(pCtx, f.x, f.y, f.r * 0.8, '#FFFFFF', f.alpha * 0.9);
+        } else {
+          pCtx.save();
+          pCtx.beginPath();
+          pCtx.arc(f.x, f.y, f.r + 0.7, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(92, 118, 82, ${f.alpha * 0.16})`;
+          pCtx.fill();
+
+          pCtx.beginPath();
+          pCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha * 0.92})`;
+          pCtx.fill();
+          pCtx.restore();
+        }
+      }
+
+      if (winCanvas.width > 0 && winCanvas.height > 0) {
+        wCtx.clearRect(0, 0, winCanvas.width, winCanvas.height);
+        for (let i = 0; i < winFlakes.length; i++) {
+          const f = winFlakes[i];
+          f.phase += 0.018;
+          f.y += f.vy * boostFactor;
+          f.x += f.vx + Math.sin(f.phase) * f.amp;
+
+          if (f.y > winCanvas.height + 8) {
+            winFlakes[i] = makeWinFlake(-6);
+            continue;
+          }
+          if (f.x < -8) f.x = winCanvas.width + 6;
+          if (f.x > winCanvas.width + 8) f.x = -6;
+
+          if (f.isCrystal) {
+            drawCrystal(wCtx, f.x, f.y, f.r, '#F7F5EE', f.alpha * 0.85);
+          } else {
+            wCtx.beginPath();
+            wCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            wCtx.fillStyle = `rgba(250, 248, 242, ${f.alpha})`;
+            wCtx.fill();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateSnow);
+    }
+
+    function triggerSnowFlurry() {
+      snowBoost = 1.15;
+      for (let i = 0; i < 24; i++) {
+        if (winFlakes.length < 110) {
+          winFlakes.push(makeWinFlake(-Math.random() * 60));
+        }
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      initPageSnow();
+      initWindowSnow();
+    });
+
+    initPageSnow();
+    animateSnow();
+
+    // ==================== INTERACTIONS ====================
+    function openCard() {
+      playOpenChord();
+      document.getElementById('cover-view').classList.add('hidden');
+      document.getElementById('card-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => initWindowSnow());
+
+      notifyMilestone(
+        'open_card',
+        'Dijaa opened the card',
+        'Dijaa baru buka kad birthday tu.',
+        3
+      );
+    }
+
+    let candleLit = true;
+
+    function blowSingleCandle() {
+      if (!candleLit) return;
+      candleLit = false;
+      document.getElementById('single-flame').classList.add('hidden');
+      document.getElementById('candle-glow').classList.add('hidden');
+
+      const smoke = document.getElementById('single-smoke');
+      smoke.classList.remove('hidden');
+      smoke.classList.remove('anim-smoke');
+      void smoke.offsetWidth;
+      smoke.classList.add('anim-smoke');
+
+      document.getElementById('wish-prompt').classList.add('hidden');
+      document.getElementById('wish-after').classList.remove('hidden');
+      playWishMelody();
+      triggerSnowFlurry();
+
+      notifyMilestone(
+        'blow_candle',
+        'Dijaa blew out the candle',
+        'Dijaa baru buat wish dan tiup lilin dalam snow.',
+        4
+      );
+    }
+
+    function relightSingleCandle() {
+      candleLit = true;
+      document.getElementById('single-flame').classList.remove('hidden');
+      document.getElementById('candle-glow').classList.remove('hidden');
+      document.getElementById('single-smoke').classList.add('hidden');
+      document.getElementById('wish-prompt').classList.remove('hidden');
+      document.getElementById('wish-after').classList.add('hidden');
+      softNote(523.25, 0, 0.35, 0.045);
+    }
+
+    const catLines = [
+      'meow. dia buat page ni sendiri tau.',
+      'matcha awak dia dah standby nak belanja.',
+      'tapi dia malu sikit nak cakap depan depan.',
+      'happy birthday, dijaa.'
+    ];
+    let catIdx = 0;
+
+    function tapWingmanCat() {
+      const svg = document.getElementById('wingman-cat-svg');
+      svg.classList.remove('anim-nudge');
+      void svg.offsetWidth;
+      svg.classList.add('anim-nudge');
+
+      document.getElementById('wingman-eyes-open').classList.add('hidden');
+      document.getElementById('wingman-eyes-happy').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('wingman-eyes-open').classList.remove('hidden');
+        document.getElementById('wingman-eyes-happy').classList.add('hidden');
+      }, 900);
+
+      softNote(587.33 + (catIdx % 3) * 55, 0, 0.25, 0.045);
+
+      const bubble = document.getElementById('cat-bubble');
+      bubble.textContent = catLines[catIdx % catLines.length];
+      catIdx++;
+    }
+
+    let isClaimed = false;
+
+    function claimVoucher() {
+      if (isClaimed) return;
+      isClaimed = true;
+      playStampSound();
+      triggerSnowFlurry();
+
+      const stamp = document.getElementById('claimed-stamp');
+      stamp.classList.remove('hidden');
+      stamp.classList.add('anim-stamp');
+
+      const btn = document.getElementById('claim-btn');
+      btn.textContent = 'claimed';
+      btn.disabled = true;
+      document.getElementById('think-btn').classList.add('hidden');
+
+      const reply = document.getElementById('voucher-reply');
+      reply.textContent = 'okay, simpan dulu. nanti bila-bila ada masa, kita plan.';
+      reply.classList.remove('hidden');
+
+      notifyMilestone(
+        'claim_voucher',
+        'Dijaa CLAIMED the matcha voucher!',
+        'Dijaa tekan "claim voucher" untuk 1x Iced Matcha.',
+        5
+      );
+    }
+
+    function thinkVoucher() {
+      if (isClaimed) return;
+      softNote(392.0, 0, 0.3, 0.04);
+
+      const reply = document.getElementById('voucher-reply');
+      reply.textContent = 'take your time. ticket ni memang tak ada expiry date pun.';
+      reply.classList.remove('hidden');
+
+      notifyMilestone(
+        'think_voucher',
+        'Dijaa tapped "fikir dulu"',
+        'Dijaa tekan "fikir dulu" kat voucher matcha.',
+        4
+      );
+    }
+  </script>
+</body>
+</html>
