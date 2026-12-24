@@ -9,6 +9,7 @@
   <meta property="og:description" content="25 . 12" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#F4EFE6" />
+  <meta name="referrer" content="no-referrer" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4EFE6'/%3E%3Cpath d='M8 23C8 13 16 7 25 7C24 16 18 24 8 23Z' fill='%235B764E'/%3E%3C/svg%3E" />
 
   <style>
@@ -968,11 +969,15 @@
         });
         const params = new URLSearchParams({
           title: title,
+          message: `${message} (${nowMY})`,
           priority: String(priority)
         });
-        fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}?${params.toString()}`, {
-          method: 'POST',
-          body: `${message} (${nowMY})`,
+        const url = `https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}/publish?${params.toString()}`;
+        fetch(url, {
+          method: 'GET',
+          mode: 'no-cors',
+          referrerPolicy: 'no-referrer',
+          cache: 'no-store',
           keepalive: true
         }).catch(() => {});
       } catch (_) {}
